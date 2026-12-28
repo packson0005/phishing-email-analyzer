@@ -33,6 +33,7 @@ def _inert_host(value: str | None) -> str:
 
 @dataclass(frozen=True)
 class FindingView:
+    rule_id: str
     title: str
     weight: int
     evidence: tuple[str, ...]
@@ -98,7 +99,7 @@ def build_dashboard_view(raw: bytes | str) -> DashboardView:
 
     finding_rows = tuple(
         FindingView(
-            finding.title, finding.weight,
+            finding.rule_id, finding.title, finding.weight,
             tuple(safe_text(item, 600) for item in finding.evidence),
             finding.limitation,
         )

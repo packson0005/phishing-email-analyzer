@@ -19,7 +19,8 @@ Work one milestone at a time: explain the concept, show the small change, let th
 - Session 3: Phase 2 reusable parser completed; 18 offline tests passed. Added [Phase 2 beginner learning guide](PHASE_2_GUIDE.md) and a synthetic sample demo.
 - Session 4: Phase 3 detection and scoring complete; 48 offline tests passed. Added [Phase 3 beginner learning guide](PHASE_3_GUIDE.md), rule configuration, and detection demo.
 - Session 5: Phase 4 local dashboard completed and demonstrated live with the fictional routine and combined-warning samples. 61 automated tests passed. Added [Phase 4 interactive demo and beginner guide](PHASE_4_GUIDE.md).
-- Next: Milestone 5 — sanitized reporting and validation. Continue using very simple explanations and interactive demonstrations.
+- Session 6: Phase 5 sanitized Markdown/JSON reporting completed. Both live browser downloads matched the generated synthetic reports byte for byte; 73 automated tests passed, including privacy and incomplete-coverage checks. See the [Phase 5 reporting guide](PHASE_5_GUIDE.md).
+- Next: Milestone 6 — portfolio packaging and technical case study. Continue using interactive demonstrations.
 
 ## Milestone 1 preparation
 

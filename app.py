@@ -9,6 +9,7 @@ import streamlit as st
 
 from phishing_analyzer.dashboard import DashboardView, build_dashboard_view
 from phishing_analyzer.parser import EmailInputError, MAX_INPUT_BYTES
+from phishing_analyzer.report import JSON_FILENAME, MARKDOWN_FILENAME, generate_report_files
 
 st.set_page_config(
     page_title="Phishing Email Analyzer",
@@ -23,6 +24,7 @@ SAMPLES = {
     "Combined warning signs": "combined_example.eml",
 }
 SAMPLE_FOLDER = Path(__file__).resolve().parent / "samples"
+UI_SESSION_VERSION = 2
 SOURCE_MODES = ("Fictional sample", "Upload .eml", "Paste raw email")
 
 
@@ -71,6 +73,35 @@ def render_summary(view: DashboardView) -> None:
     st.caption(f"Rule version: {view.rule_version} · {view.inspected_parts} MIME parts inspected")
     if view.inspection_limited:
         st.warning("Inspection was incomplete. Review the coverage warnings below.")
+
+
+
+def render_report(view: DashboardView, generation: int) -> None:
+    """Offer the user only privacy-conscious summary files, not raw evidence."""
+    try:
+        files = generate_report_files(view)
+    except (ValueError, AttributeError):
+        st.warning("The report is unavailable. Analyze the email again; if the dashboard was updated, restart its local server first.")
+        return
+    with st.container(border=True):
+        st.subheader("Sanitized investigation report")
+        st.caption("Share the observed rules, score, counts and next steps without message-specific values. "
+                   "Review before sharing; the report is not guaranteed anonymous.")
+        left, right = st.columns(2, gap="small")
+        left.download_button(
+            "Download Markdown report", data=files.markdown, file_name=MARKDOWN_FILENAME,
+            mime="text/markdown", type="primary", width="stretch", on_click="ignore",
+            key=f"download_markdown_{generation}",
+        )
+        right.download_button(
+            "Download JSON report", data=files.json, file_name=JSON_FILENAME,
+            mime="application/json", width="stretch", on_click="ignore",
+            key=f"download_json_{generation}",
+        )
+        with st.expander("Preview sanitized report"):
+            st.markdown(files.markdown)
+        st.caption("Raw headers, addresses, message body, domains, URLs, evidence text and attachment file details are excluded. "
+                   "Only the report downloads use this sanitization; local evidence tables may contain private data.")
 
 
 def render_results(view: DashboardView, generation: int) -> None:
@@ -151,6 +182,10 @@ st.divider()
 
 if "input_generation" not in st.session_state:
     st.session_state["input_generation"] = 0
+if st.session_state.get("ui_session_version") != UI_SESSION_VERSION:
+    if "analysis_view" in st.session_state:
+        clear_current()
+    st.session_state["ui_session_version"] = UI_SESSION_VERSION
 
 input_column, summary_column = st.columns([1.15, 1], gap="large", vertical_alignment="top")
 
@@ -227,6 +262,8 @@ with summary_column:
             render_summary(view)
 
 if view is not None:
+    st.divider()
+    render_report(view, generation)
     st.divider()
     st.subheader("Investigation details")
     render_results(view, generation)

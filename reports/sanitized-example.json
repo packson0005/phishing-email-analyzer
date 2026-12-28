@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "rule_version": "1.0",
+  "score": 100,
+  "review_priority": "Elevated review priority",
+  "indicator_points_total": 100,
+  "indicator_count": 6,
+  "link_count": 1,
+  "attachment_count": 1,
+  "inspected_mime_parts": 5,
+  "warning_count": 0,
+  "inspection_limited": false,
+  "findings": [
+    {
+      "rule_id": "domain_mismatch",
+      "title": "Sender and reply-to domains differ",
+      "points": 15,
+      "observation": "At least one claimed sender and reply-to domain differed.",
+      "limitation": "Legitimate mailing services may use different domains."
+    },
+    {
+      "rule_id": "link_mismatch",
+      "title": "Visible link domain differs from the actual destination",
+      "points": 30,
+      "observation": "At least one comparable visible link domain differed from its destination.",
+      "limitation": "Different domains can be legitimate; branding and ownership are not verified."
+    },
+    {
+      "rule_id": "unusual_host",
+      "title": "IP address, encoded or ambiguous web host",
+      "points": 20,
+      "observation": "At least one web link had an IP-literal or ambiguous host representation.",
+      "limitation": "Unusual host representations are not proof of malicious activity."
+    },
+    {
+      "rule_id": "http_link",
+      "title": "Explicit HTTP link",
+      "points": 5,
+      "observation": "At least one extracted web link explicitly used HTTP.",
+      "limitation": "Some legitimate links use HTTP; HTTPS alone does not prove safety."
+    },
+    {
+      "rule_id": "unusual_request",
+      "title": "Potentially urgent or unusual request",
+      "points": 10,
+      "observation": "At least one configured content-pattern category matched.",
+      "limitation": "Ordinary legitimate messages may contain the same language."
+    },
+    {
+      "rule_id": "attachment_type",
+      "title": "Selected potentially risky attachment extension",
+      "points": 20,
+      "observation": "At least one declared attachment filename had a configured extension.",
+      "limitation": "The filename is declared metadata, not a verified file type or malware verdict."
+    }
+  ],
+  "limitations": [
+    "The score is a heuristic review priority, not a phishing probability or safety verdict.",
+    "A low score does not establish safety; legitimate emails may also trigger rules.",
+    "Sender authentication and domain ownership were not independently verified.",
+    "No extracted link was opened, resolved or fetched; no attachment payload was inspected or executed.",
+    "Counts describe observed material, not guaranteed complete coverage."
+  ],
+  "recommended_actions": [
+    "Do not click suspicious links or open unexpected attachments.",
+    "Verify the sender and any unusual request through a known independent channel.",
+    "Follow your organization's approved reporting and escalation procedure.",
+    "Prioritize manual review and escalate using the approved security process."
+  ],
+  "omitted_fields": [
+    "All header values, email addresses, domains and message identifiers",
+    "Subject, message body, HTML, and raw evidence or warning text",
+    "Full or defanged URLs, host values, link paths and query parameters",
+    "Attachment filenames, declared types, payloads and original file names"
+  ]
+}

@@ -20,6 +20,7 @@ raw-emails/
 reports/*
 !reports/.gitkeep
 !reports/sanitized-example.md
+!reports/sanitized-example.json
 
 # Local access links are not part of the GitHub source.
 docs/ACCESS.md
