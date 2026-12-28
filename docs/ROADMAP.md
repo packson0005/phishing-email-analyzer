@@ -1,0 +1,30 @@
+# Guided implementation roadmap
+
+Work one milestone at a time: explain the concept, show the small change, let the learner try it, verify the result, and record what was learned. Do not move forward automatically if a foundation is not understood or tests fail.
+
+| Milestone | Build work | Learning outcome | Completion check |
+| --- | --- | --- | --- |
+| 0 — Requirements | Review PRD, scope, architecture and safety | Understand what problem the analyzer solves and what it cannot prove | User approves or revises the MVP |
+| 1 — Environment and sample inputs | Check Python, create isolated virtual environment, create project metadata and short synthetic .eml fixtures | Understand Python environments and basic email structure | Project imports cleanly; sample messages available |
+| 2 — Email parser | Implement a parser with structured result, input limits and tests | Understand RFC-style headers, MIME and body extraction | Tests extract expected headers and handle malformed input |
+| 3 — Detection and scoring | Implement header, URL, content and metadata rules; combine into a deterministic score | Understand indicator-based triage, false positives and scoring | Rule tests pass; score explanation matches fixture evidence |
+| 4 — Local dashboard | Connect parser and rules to Streamlit; display results safely | Understand UI-to-engine integration and analyst workflow | Synthetic messages can be analyzed locally without activating content |
+| 5 — Reports and validation | Add sanitized export, run integration tests, test edge cases | Understand incident documentation and safe data handling | Sanitized report and repeatable tests pass |
+| 6 — Portfolio packaging | README, screenshots, technical case study, limitations, demonstration | Explain the project to a technical interviewer | Portfolio review checklist complete |
+
+## Session log
+
+- Session 1: PRD, roadmap, directory structure created. No application code implemented.
+- Session 2: Environment setup complete. Created and verified .venv (Python 3.14.4), pyproject.toml, package skeleton, two synthetic fixtures and the beginner example reader. No third-party dependencies installed. See [Phase 1 learning guide](PHASE_1_GUIDE.md).
+- Session 3: Phase 2 reusable parser completed; 18 offline tests passed. Added [Phase 2 beginner learning guide](PHASE_2_GUIDE.md) and a synthetic sample demo.
+- Next: Milestone 3 — detection rules and scoring. Continue using very simple explanations and persistent learning notes.
+
+## Milestone 1 preparation
+
+Before installing anything, check Python locally:
+
+```bash
+python3 --version
+```
+
+We will then explain what a virtual environment is, create one inside this repository, and build our first synthetic email. No real mailbox access is required.

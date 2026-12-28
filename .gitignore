@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.DS_Store
+*.eml
+!samples/**/*.eml
+*.msg
+*.mbox
+*.pst
+uploads/
+local-inputs/
+raw-emails/
+reports/*
+!reports/.gitkeep
+!reports/sanitized-example.md
+
+# Local access links are not part of the GitHub source.
+docs/ACCESS.md

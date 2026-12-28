@@ -1,0 +1,11 @@
+[project]
+name = "phishing-email-analyzer"
+version = "0.1.0"
+description = "Offline, explainable email triage portfolio project"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

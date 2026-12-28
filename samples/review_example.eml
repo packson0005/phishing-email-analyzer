@@ -1,0 +1,13 @@
+From: Example Training Team <team@example.com>
+To: Learner <learner@example.com>
+Reply-To: review@example.net
+Subject: Synthetic message for header review
+Date: Sun, 27 Dec 2026 11:00:00 +0000
+Message-ID: <review-001@example.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+This is a fictional training sample. Its reply-to domain differs from
+the sender domain so learners can practice inspecting email headers.
+
+No action is requested. This message was created for local testing.
