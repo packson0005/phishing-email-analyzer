@@ -4,12 +4,13 @@ A proposed local, defensive cybersecurity project for analyzing suspicious email
 
 ## Project status
 
-Phase 2 complete: reusable offline email parser with safety limits and 18 passing regression tests. Detection rules, scoring, dashboard and reporting are planned next.
+Phase 3 complete: offline email parser, six explainable detection rules, URL inspection, and 48 passing regression tests. Dashboard and reporting come next.
 
 - [Product Requirements Document](docs/PRD.md)
 - [Guided Implementation Roadmap](docs/ROADMAP.md)
 - [Phase 1 beginner learning guide](docs/PHASE_1_GUIDE.md)
 - [Phase 2 beginner learning guide](docs/PHASE_2_GUIDE.md)
+- [Phase 3 beginner learning guide](docs/PHASE_3_GUIDE.md)
 
 ## Initial folder structure
 
@@ -23,20 +24,21 @@ phishing-email-analyzer/
 │   ├── PRD.md
 │   ├── ROADMAP.md
 │   ├── PHASE_1_GUIDE.md
-│   └── PHASE_2_GUIDE.md
+│   ├── PHASE_2_GUIDE.md
+│   └── PHASE_3_GUIDE.md
 ├── src/
-│   └── phishing_analyzer/   # parser implemented; rules and scoring planned
-├── tests/                  # parser regression tests
-├── scripts/                # introductory and parser demos
+│   └── phishing_analyzer/   # parser, rule configuration and detection engine
+├── tests/                  # parser and detection regression tests
+├── scripts/                # parser and detection demos
 ├── samples/                # synthetic .eml fixtures only
 └── reports/                # sanitized sample investigations (planned)
 ```
 
-Planned additions include app.py (Streamlit), dependency versions for later phases, and separate parser, indicator, scoring and report modules.
+Planned additions include app.py (Streamlit) and a sanitized report exporter.
 
 ## Current milestone
 
-Milestone 2 is complete. Next: Milestone 3 — implement the detection rules and explainable risk scoring.
+Milestone 3 is complete. Next: Milestone 4 — create a local analyst dashboard.
 
 ## Safety
 
@@ -50,10 +52,14 @@ synthetic demonstration and offline tests:
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-PYTHONPATH=src python scripts/demo_parser.py
+PYTHONPATH=src python scripts/demo_detection.py
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
-No third-party dependencies are needed through Phase 2. The current parser
+No third-party dependencies are needed through Phase 3. The current parser
 accepts raw bytes, raw email text, or a local file through its explicit API.
 It is not a phishing verdict or a production security sandbox.
+
+## Example triage results
+
+The three fictional samples score 0, 15 and 100 using six transparent rules. The score is a heuristic review priority, not a probability or a definitive phishing verdict. No URL is opened or fetched during analysis.

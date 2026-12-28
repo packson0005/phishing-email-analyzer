@@ -1,0 +1,32 @@
+From: Example Training Team <team@example.com>
+To: Learner <learner@example.com>
+Reply-To: review@example.net
+Subject: Fictional warning-sign exercise
+Date: Mon, 28 Dec 2026 10:00:00 +0000
+Message-ID: <combined-001@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="training-mixed"
+
+--training-mixed
+Content-Type: multipart/alternative; boundary="training-alt"
+
+--training-alt
+Content-Type: text/plain; charset=UTF-8
+
+This is a fictional lesson about urgent wording. No real action is requested.
+
+--training-alt
+Content-Type: text/html; charset=UTF-8
+
+<p>This is a fictional lesson about urgent wording. No real action is requested.</p>
+<p>Demonstration of differing visible and destination domains:
+<a href="http://192.0.2.10/">https://example.com/</a></p>
+
+--training-alt--
+--training-mixed
+Content-Type: application/octet-stream
+Content-Disposition: attachment; filename="training.ps1"
+
+Fictional metadata-only test. This content is not a script.
+
+--training-mixed--
