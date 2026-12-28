@@ -18,7 +18,8 @@ Work one milestone at a time: explain the concept, show the small change, let th
 - Session 2: Environment setup complete. Created and verified .venv (Python 3.14.4), pyproject.toml, package skeleton, two synthetic fixtures and the beginner example reader. No third-party dependencies installed. See [Phase 1 learning guide](PHASE_1_GUIDE.md).
 - Session 3: Phase 2 reusable parser completed; 18 offline tests passed. Added [Phase 2 beginner learning guide](PHASE_2_GUIDE.md) and a synthetic sample demo.
 - Session 4: Phase 3 detection and scoring complete; 48 offline tests passed. Added [Phase 3 beginner learning guide](PHASE_3_GUIDE.md), rule configuration, and detection demo.
-- Next: Milestone 4 — the local dashboard. Continue using very simple explanations and persistent learning notes.
+- Session 5: Phase 4 local dashboard completed and demonstrated live with the fictional routine and combined-warning samples. 61 automated tests passed. Added [Phase 4 interactive demo and beginner guide](PHASE_4_GUIDE.md).
+- Next: Milestone 5 — sanitized reporting and validation. Continue using very simple explanations and interactive demonstrations.
 
 ## Milestone 1 preparation
 

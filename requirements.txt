@@ -1,0 +1,2 @@
+# Tested dashboard dependency. Core parser and detection use only standard Python.
+streamlit==1.58.0
