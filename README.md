@@ -1,58 +1,28 @@
 # Phishing Email Analyzer
 
-A local, defensive cybersecurity project for analyzing suspicious emails using Python and an explainable rule engine.
+**Local, explainable email triage with Python and Streamlit.**
 
-## Project status
+A defensive cybersecurity portfolio project that helps a learner or analyst inspect authorized email without visiting suspicious destinations, rendering message HTML, or opening attachment payloads. The application displays evidence, calculates a transparent review-priority score, and exports a sanitized investigation summary.
 
-Phase 5 complete: offline parser, six explainable detection rules, local dashboard, sanitized Markdown and JSON reports, and 73 passing automated tests. Portfolio packaging comes next.
+**MVP complete — Phase 6.** Six rules, three fictional demonstration emails, a local dashboard, Markdown/JSON reports, and 73 automated regression tests. This is an educational decision-support prototype, not a production phishing detector.
 
-- [Product Requirements Document](docs/PRD.md)
-- [Guided Implementation Roadmap](docs/ROADMAP.md)
-- [Phase 1 beginner learning guide](docs/PHASE_1_GUIDE.md)
-- [Phase 2 beginner learning guide](docs/PHASE_2_GUIDE.md)
-- [Phase 3 beginner learning guide](docs/PHASE_3_GUIDE.md)
-- [Phase 4 interactive demo and beginner learning guide](docs/PHASE_4_GUIDE.md)
-- [Phase 5 sanitized reporting and validation guide](docs/PHASE_5_GUIDE.md)
+## See it work
 
-## Folder structure
+Choose a fictional email, select **Analyze email**, and compare the review priority and evidence.
 
-```text
-phishing-email-analyzer/
-├── README.md
-├── .gitignore
-├── pyproject.toml
-├── requirements.txt       # pinned dashboard dependency
-├── app.py                 # interactive Streamlit dashboard
-├── .streamlit/config.toml # local configuration
-├── .venv/                  # local Python environment; ignored by Git
-├── docs/
-│   ├── PRD.md
-│   ├── ROADMAP.md
-│   ├── PHASE_1_GUIDE.md
-│   ├── PHASE_2_GUIDE.md
-│   ├── PHASE_3_GUIDE.md
-│   ├── PHASE_4_GUIDE.md
-│   └── PHASE_5_GUIDE.md
-├── src/
-│   └── phishing_analyzer/   # parser, rules, dashboard adapter and report exporter
-├── tests/                  # parser, detector, dashboard and privacy tests
-├── scripts/                # parser, detection and report demos
-├── samples/                # synthetic .eml fixtures only
-└── reports/                # sanitized fictional Markdown/JSON examples
-```
+| Fictional sample | Observed score | Indicators | Interpretation |
+| --- | ---: | ---: | --- |
+| Routine email | 0/100 | 0 | Few observed indicators; not proof of safety |
+| Sender mismatch | 15/100 | 1 | Different claimed From and Reply-To domains; verify independently |
+| Combined warning signs | 100/100 | 6 | Elevated review priority; manually investigate |
 
-## Current milestone
+![Actual combined-warning sample triage: 100/100, six indicators, one link, one attachment](docs/screenshots/combined-triage.jpg)
 
-Milestone 5 is complete. Next: Milestone 6 — portfolio packaging and technical case study.
-
-## Safety
-
-Only inspect messages you are authorized to review. The analyzer does not visit URLs, execute attachments, send messages, or upload content to external services. Treat results as triage indicators rather than definitive phishing classifications.
+More actual dashboard captures: [routine email](docs/screenshots/routine-triage.jpg) and [sanitized report preview](docs/screenshots/sanitized-report.jpg). All use fabricated examples.
 
 ## Run locally
 
-From the project directory, create an environment if needed, then run the
-synthetic demonstration and offline tests:
+In a terminal, from the repository folder:
 
 ```bash
 python3 -m venv .venv
@@ -61,39 +31,81 @@ python -m pip install -r requirements.txt
 PYTHONPATH=src python -m streamlit run app.py --server.port 8506
 ```
 
-Open **http://127.0.0.1:8506/**. Choose a fictional sample, click **Analyze email**, and inspect the score and evidence tabs. Try Routine email (0), Sender mismatch (15), and Combined warning signs (100). You may also paste raw email or upload an authorized .eml file up to 2 MiB.
+Open **http://127.0.0.1:8506/**. Keep the terminal running. Select **Fictional sample**, choose one of the three examples and click **Analyze email**. The dashboard also accepts authorized raw email text or an .eml file up to 2 MiB. Stop the server with Ctrl+C in its terminal. Restart it after code updates; refresh the browser. If the port is occupied, select another free local port and open the printed URL.
 
-The service is local-only by default. After an update, restart the local server and refresh the browser. See the [Phase 4 guide](docs/PHASE_4_GUIDE.md) for setup and [Phase 5 guide](docs/PHASE_5_GUIDE.md) for the reporting walkthrough.
+The repository pins Streamlit 1.58.0. Initial dependency installation requires package access; analysis itself uses no external lookup. The parser and rule engine use Python standard-library modules. Streamlit is needed only for the dashboard and eight UI tests. Tested in the development environment using Python 3.14.4; project metadata declares Python 3.11+.
 
-To run the console demo and tests:
+## How it works
+
+```mermaid
+flowchart LR
+    A[Authorized email or fictional fixture] --> B[Validate and parse MIME]
+    B --> C[Extract headers, text, links and attachment metadata]
+    C --> D[Six deterministic rules]
+    D --> E[Score, evidence and limitations]
+    E --> F[Local Streamlit dashboard]
+    F --> G[Allowlisted Markdown or JSON report]
+```
+
+| Rule | Points |
+| --- | ---: |
+| Claimed From and Reply-To domains differ | 15 |
+| Visible link domain differs from actual destination | 30 |
+| IP-literal or ambiguous web host | 20 |
+| Explicit HTTP link | 5 |
+| Potentially urgent or unusual request | 10 |
+| Selected potentially risky attachment extension | 20 |
+
+Each rule scores at most once per message. Sum observed weights; cap at 100. Scores 0–24 mean few observed indicators, 25–49 recommend review, and 50–100 indicate elevated review priority. Insufficient information or configured inspection limitations are surfaced instead of implying full coverage. A score is neither a probability nor a malware verdict.
+
+## Investigation workflow and privacy
+
+Inspect **Indicators**, **Headers**, **Links**, **Attachments**, and **Readable text**. A local evidence view can contain private values, so do not publish screenshots of real messages. Headers are claims, not independently verified authentication. Extracted URLs are displayed as inert/defanged text; no DNS lookup or link retrieval is performed. Attachment inventory is declared metadata only. The configured limits include 2 MiB input, 100 inspected MIME parts, 500 link records, and bounded display fields.
+
+Select **Sanitized investigation report** to preview or download Markdown for a human reviewer or JSON for structured processing. The exporter includes approved rule IDs, canonical descriptions, counts, scores, coverage and fixed next steps. It omits raw or defanged URLs, domains, addresses, body, subject, file details, raw evidence/warnings, dates and unique identifiers. Counts and patterns can still be identifying: review before sharing. Only inspect authorized material; clear the local session when finished.
+
+- [Example Markdown report](reports/sanitized-example.md)
+- [Example JSON report](reports/sanitized-example.json)
+
+## Verification
 
 ```bash
 PYTHONPATH=src python scripts/demo_detection.py
 PYTHONPATH=src python scripts/demo_report.py --sample combined --format markdown
+PYTHONPATH=src python scripts/demo_report.py --sample combined --format json
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
-The parser and rules use only Python's standard library; install Streamlit to run all 73 tests (otherwise the eight UI tests are skipped). The tool is not a phishing verdict or production security sandbox.
+The 73-test suite covers parsing, rules, thresholds, edge cases, dashboard integration and privacy-preserving export. With Streamlit absent, eight UI tests skip. Phase 5 browser downloads matched the generated example reports byte for byte. Three synthetic samples establish expected behavior, not real-world precision, recall or accuracy. No independent delivery authentication, reputation lookup, attachment malware analysis, real mailbox access or machine learning is implemented.
 
-## Example triage results
+## Repository map
 
-The three fictional samples score 0, 15 and 100 using six transparent rules. The score is a heuristic review priority, not a probability or a definitive phishing verdict. No URL is opened or fetched during analysis.
+```text
+phishing-email-analyzer/
+├── app.py                  # Streamlit dashboard
+├── requirements.txt        # pinned dashboard dependency
+├── pyproject.toml          # project metadata
+├── .streamlit/config.toml  # local-only, telemetry disabled
+├── src/phishing_analyzer/
+│   ├── parser.py           # MIME, headers, body and attachment metadata
+│   ├── detection.py        # links, indicators and scoring
+│   ├── rule_config.py      # rule IDs, weights, versions and limits
+│   ├── dashboard.py        # bounded display-ready result
+│   └── report.py           # sanitized, allowlisted exports
+├── samples/                # fictional .eml fixtures
+├── scripts/                # repeatable command-line demonstrations
+├── tests/                  # automated regression tests
+├── reports/                # fictional sanitized exports
+└── docs/                   # PRD, roadmap, learning guides and screenshots
+```
 
-## Sanitized report exports
+## Portfolio documentation
 
-After analysis, scroll to **Sanitized investigation report**, preview the
-report, and download Markdown (human-readable) or JSON (structured data).
+- [Technical case study](docs/TECHNICAL_CASE_STUDY.md) — architecture, requirements, trade-offs and validation.
+- [Phase 6 guided demonstration](docs/PHASE_6_GUIDE.md) — step-by-step learner walkthrough.
+- [Portfolio and interview guide](docs/PORTFOLIO_INTERVIEW_GUIDE.md) — résumé wording and interview practice.
+- [Original PRD](docs/PRD.md) — preserved project requirements and proposed scope.
+- [Implementation roadmap](docs/ROADMAP.md) — milestones and session history.
+- Learning guides: [1 — Environment](docs/PHASE_1_GUIDE.md), [2 — Parser](docs/PHASE_2_GUIDE.md), [3 — Rules](docs/PHASE_3_GUIDE.md), [4 — Dashboard](docs/PHASE_4_GUIDE.md), [5 — Reports](docs/PHASE_5_GUIDE.md), [6 — Portfolio](docs/PHASE_6_GUIDE.md).
 
-The exporter explicitly allowlists rule IDs, canonical descriptions, score,
-observed counts, coverage and fixed recommendations. It does not copy raw
-or defanged URLs, domains, addresses, subjects, body text, filenames, raw
-warnings or evidence. It deliberately omits timestamps and unique email
-fingerprints. The exported summary is not guaranteed anonymous; review
-before sharing and use fictional examples in the portfolio.
-
-Examples generated from the combined-warning fixture:
-- [sanitized-example.md](reports/sanitized-example.md)
-- [sanitized-example.json](reports/sanitized-example.json)
-
-Live download verification: both formats matched the CLI-generated examples
-byte for byte. See the Phase 5 guide for the validation scope and limitations.
+This project was built as a guided learning exercise. The technical portfolio is ready for review; the learner should independently rehearse the demo and explanations before presenting it.
