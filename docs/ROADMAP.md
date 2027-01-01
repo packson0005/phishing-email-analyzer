@@ -23,6 +23,10 @@ Work one milestone at a time: explain the concept, show the small change, let th
 - Session 7: Phase 6 portfolio package completed: recruiter-facing README, technical case study, actual fictional dashboard screenshots, sanitized example reports, Phase 6 learning guide and interview practice guide. Reran 73 automated tests.
 - Build milestone: MVP complete. Remaining learner task: independently reproduce the demo and explain the parser, rules, score and limitations. See [Phase 6 guide](PHASE_6_GUIDE.md) and [interview guide](PORTFOLIO_INTERVIEW_GUIDE.md).
 
+## Hosting extension
+
+- January 1, 2027: added a separate fictional-only public demo entrypoint and two regression tests. Full-input analysis remains local or intended for protected private-network access. 75 automated tests pass in the development environment. See [hosting guide](HOSTING_GUIDE.md). Internet deployments require configuration and verification.
+
 ## Milestone 1 preparation
 
 Before installing anything, check Python locally:

@@ -24,7 +24,8 @@ SAMPLES = {
     "Combined warning signs": "combined_example.eml",
 }
 SAMPLE_FOLDER = Path(__file__).resolve().parent / "samples"
-UI_SESSION_VERSION = 2
+PUBLIC_DEMO = globals().get("PUBLIC_DEMO", False) is True
+UI_SESSION_VERSION = 3 if PUBLIC_DEMO else 2
 SOURCE_MODES = ("Fictional sample", "Upload .eml", "Paste raw email")
 
 
@@ -177,7 +178,10 @@ def render_results(view: DashboardView, generation: int) -> None:
 
 
 st.title("Phishing Email Analyzer")
-st.caption("Local email triage · Explainable indicators · No external web requests during analysis")
+if PUBLIC_DEMO:
+    st.caption("Public portfolio demo · Fictional email samples only · Explainable indicators")
+else:
+    st.caption("Local email triage · Explainable indicators · No external web requests during analysis")
 st.divider()
 
 if "input_generation" not in st.session_state:
@@ -192,7 +196,12 @@ input_column, summary_column = st.columns([1.15, 1], gap="large", vertical_align
 with input_column:
     with st.container(border=True):
         st.subheader("Analyze an email")
-        mode = st.radio("Input source", SOURCE_MODES, horizontal=True, key="source_mode", on_change=clear_current)
+        if PUBLIC_DEMO:
+            # Never render or accept arbitrary email input in the public entrypoint.
+            mode = "Fictional sample"
+            st.info("Training examples only. Real email uploads and pasted messages are disabled in this public demo.")
+        else:
+            mode = st.radio("Input source", SOURCE_MODES, horizontal=True, key="source_mode", on_change=clear_current)
         generation = st.session_state["input_generation"]
         with st.form(f"analysis_form_{generation}", border=False, enter_to_submit=False):
             if mode == "Fictional sample":
@@ -220,7 +229,7 @@ with input_column:
             st.session_state.pop("analysis_source", None)
             st.session_state.pop(f"body_preview_{generation}", None)
             try:
-                if mode == "Fictional sample":
+                if PUBLIC_DEMO or mode == "Fictional sample":
                     with (SAMPLE_FOLDER / SAMPLES[sample]).open("rb") as handle:
                         supplied = handle.read(MAX_INPUT_BYTES + 1)
                     description = sample + " (fictional sample)"
@@ -248,7 +257,10 @@ with input_column:
         if "analysis_error" in st.session_state:
             st.error(st.session_state["analysis_error"])
         st.button("Clear analysis and input", key="clear_analysis", type="secondary", on_click=clear_current, width="stretch")
-        st.caption("Input and results are held in the local browser/server session. Clear them when finished.")
+        if PUBLIC_DEMO:
+            st.caption("Only built-in fictional samples are analyzed. Results are held in the demo session.")
+        else:
+            st.caption("Input and results are held in the local browser/server session. Clear them when finished.")
 
 with summary_column:
     with st.container(border=True):

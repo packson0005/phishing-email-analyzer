@@ -4,7 +4,7 @@
 
 A defensive cybersecurity portfolio project that helps a learner or analyst inspect authorized email without visiting suspicious destinations, rendering message HTML, or opening attachment payloads. The application displays evidence, calculates a transparent review-priority score, and exports a sanitized investigation summary.
 
-**MVP complete — Phase 6.** Six rules, three fictional demonstration emails, a local dashboard, Markdown/JSON reports, and 73 automated regression tests. This is an educational decision-support prototype, not a production phishing detector.
+**MVP complete — Phase 6.** Six rules, three fictional demonstration emails, a local dashboard, Markdown/JSON reports, and 75 automated regression tests (73 at Phase 6 plus two public-demo tests). This is an educational decision-support prototype, not a production phishing detector.
 
 ## See it work
 
@@ -33,7 +33,13 @@ PYTHONPATH=src python -m streamlit run app.py --server.port 8506
 
 Open **http://127.0.0.1:8506/**. Keep the terminal running. Select **Fictional sample**, choose one of the three examples and click **Analyze email**. The dashboard also accepts authorized raw email text or an .eml file up to 2 MiB. Stop the server with Ctrl+C in its terminal. Restart it after code updates; refresh the browser. If the port is occupied, select another free local port and open the printed URL.
 
-The repository pins Streamlit 1.58.0. Initial dependency installation requires package access; analysis itself uses no external lookup. The parser and rule engine use Python standard-library modules. Streamlit is needed only for the dashboard and eight UI tests. Tested in the development environment using Python 3.14.4; project metadata declares Python 3.11+.
+The repository pins Streamlit 1.58.0. Initial dependency installation requires package access; analysis itself uses no external lookup. The parser and rule engine use Python standard-library modules. Streamlit is needed only for the dashboard and ten UI tests. Tested in the development environment using Python 3.14.4; project metadata declares Python 3.11+.
+
+## Hosting
+
+- **Public portfolio demo:** deploy `demo/streamlit_app.py` (fictional samples only; no uploaded or pasted messages).
+- **Personal analyzer:** use `app.py` on localhost or over authenticated private network access. Do not expose it publicly.
+- [Hosting guide](docs/HOSTING_GUIDE.md) — deployment instructions, private access plan, and verification checklist.
 
 ## How it works
 
@@ -76,7 +82,7 @@ PYTHONPATH=src python scripts/demo_report.py --sample combined --format json
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
-The 73-test suite covers parsing, rules, thresholds, edge cases, dashboard integration and privacy-preserving export. With Streamlit absent, eight UI tests skip. Phase 5 browser downloads matched the generated example reports byte for byte. Three synthetic samples establish expected behavior, not real-world precision, recall or accuracy. No independent delivery authentication, reputation lookup, attachment malware analysis, real mailbox access or machine learning is implemented.
+The 75-test suite covers parsing, rules, thresholds, edge cases, dashboard integration and privacy-preserving export. With Streamlit absent, ten UI tests skip. Phase 5 browser downloads matched the generated example reports byte for byte. Three synthetic samples establish expected behavior, not real-world precision, recall or accuracy. No independent delivery authentication, reputation lookup, attachment malware analysis, real mailbox access or machine learning is implemented.
 
 ## Repository map
 
