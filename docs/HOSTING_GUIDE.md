@@ -9,6 +9,8 @@ Two separate entrypoints share the same parser, rules and report code.
 
 ## Public portfolio demo (Streamlit Community Cloud)
 
+**Live:** [https://phishing-email-analyzer-demo.streamlit.app/](https://phishing-email-analyzer-demo.streamlit.app/) — deployed January 1, 2027; public sharing is enabled.
+
 Test from the repository root with dependencies installed:
 
 ```sh
@@ -47,4 +49,4 @@ If you need a permanently available private server, use a dedicated host you con
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
-The local regression suite contains 75 tests, including two specifically checking the public demo. The older Phase 6 case study records its original 73-test milestone. Deployment requires a cloud account, authorized GitHub connection and real URL verification. Private remote access requires a configured and tested private network. Neither is automatically live merely because the code is in GitHub.
+The local regression suite contains 75 tests, including two specifically checking the public demo. The older Phase 6 case study records its original 73-test milestone. The public deployment was verified in the live browser on January 1, 2027, with the three fictional samples producing 0, 15, and 100. The combined case showed six indicators and a sanitized report preview; Markdown and JSON download controls were present. Upload and paste controls were absent. Streamlit startup logs showed nonblocking ASGI static-response errors, but the dashboard and test interactions succeeded. Private remote access has not yet been configured or tested; the full app remains local-only.

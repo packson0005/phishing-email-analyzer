@@ -25,7 +25,7 @@ Work one milestone at a time: explain the concept, show the small change, let th
 
 ## Hosting extension
 
-- January 1, 2027: added a separate fictional-only public demo entrypoint and two regression tests. Full-input analysis remains local or intended for protected private-network access. 75 automated tests pass in the development environment. See [hosting guide](HOSTING_GUIDE.md). Internet deployments require configuration and verification.
+- January 1, 2027: added a separate fictional-only public demo entrypoint and two regression tests. Full-input analysis remains local or intended for protected private-network access. 75 automated tests pass in the development environment. See [hosting guide](HOSTING_GUIDE.md). Public cloud deployment completed January 1, 2027: [live fictional-only demo](https://phishing-email-analyzer-demo.streamlit.app/). All three expected scores and the combined report preview were verified in the live browser. Private remote access is still pending.
 
 ## Milestone 1 preparation
 

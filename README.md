@@ -8,6 +8,8 @@ A defensive cybersecurity portfolio project that helps a learner or analyst insp
 
 ## See it work
 
+**[Open the live portfolio demo](https://phishing-email-analyzer-demo.streamlit.app/)** — fictional samples only.
+
 Choose a fictional email, select **Analyze email**, and compare the review priority and evidence.
 
 | Fictional sample | Observed score | Indicators | Interpretation |
@@ -37,7 +39,7 @@ The repository pins Streamlit 1.58.0. Initial dependency installation requires p
 
 ## Hosting
 
-- **Public portfolio demo:** deploy `demo/streamlit_app.py` (fictional samples only; no uploaded or pasted messages).
+- **Public portfolio demo:** [Live on Streamlit Community Cloud](https://phishing-email-analyzer-demo.streamlit.app/) using `demo/streamlit_app.py` (fictional samples only; no uploaded or pasted messages).
 - **Personal analyzer:** use `app.py` on localhost or over authenticated private network access. Do not expose it publicly.
 - [Hosting guide](docs/HOSTING_GUIDE.md) — deployment instructions, private access plan, and verification checklist.
 
